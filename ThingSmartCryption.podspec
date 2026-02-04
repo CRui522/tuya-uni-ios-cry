@@ -7,23 +7,26 @@ Pod::Spec.new do |s|
   s.license          = { :type => 'MIT', :file => 'LICENSE' }
   s.author           = { 'ios' => 'developer@tuya.com' }
   s.source           = { :git => '', :tag => s.version.to_s }
+  # s.prepare_command = <<-CMD
 
+  #     if [ -f "ios_core_sdk.tar.gz" ]; then
+  #       if [ ! -d "Build/ThingSmartCryption.xcframework" ]; then
+  #         unzip ios_core_sdk.tar.gz
+  #       fi
+  #     else
+  #       echo "File ios_core_sdk.tar.gz not found."
+  #     fi
+
+  # CMD
   s.ios.deployment_target = '9.0'
   s.watchos.deployment_target = '2.0'
 
-  # 使用 ios-arm64 下的头文件作为源文件参考（通常 vendored_frameworks 不需要手动指定 source_files，除非为了暴露头文件）
-  s.ios.source_files = 'ThingSmartCryption.xcframework/ios-arm64/ThingSmartCryption.framework/Headers/**/*'
-  
-  # 资源路径调整为本地实际路径（使用 ios-arm64 下的资源作为通用资源）
-  s.resources = [
-    'ThingSmartCryption.xcframework/ios-arm64/ThingSmartCryption.framework/CustomResources/Bundles/ThingSmartCryption.bundle',
-    'ThingSmartCryption.xcframework/ios-arm64/ThingSmartCryption.framework/CustomResources/Assets/t_cdc.tcfg'
-  ]
+  s.ios.source_files = 'Build/ThingSmartCryption.xcframework/ios*simulator/ThingSmartCryption.framework/Headers/*'
+  s.resources = ['Build/ThingSmartCryption.xcframework/ios*simulator/**/*.bundle', 'Build/ThingSmartCryption.xcframework/ios*simulator/**/t_cdc.tcfg']
 
-  # WatchOS 也可以指定对应的资源，如果需要的话
-  s.watchos.source_files = 'ThingSmartCryption.xcframework/watchos-arm64_arm64_32_armv7k/ThingSmartCryption.framework/Headers/**/*'
+  s.watchos.source_files = 'Build/ThingSmartCryption.xcframework/watchos*simulator/ThingSmartCryption.framework/Headers/*'
 
-  s.vendored_frameworks = 'ThingSmartCryption.xcframework'
+  s.vendored_frameworks = 'Build/ThingSmartCryption.xcframework'
 
   s.user_target_xcconfig = { 
     'CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES' => 'YES',
